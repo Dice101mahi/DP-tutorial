@@ -1,0 +1,103 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+/* ---------------------------- TYPEDEFS ---------------------------- */
+
+using ll  = long long;
+using ull = unsigned long long;
+using ld  = long double;
+
+using pii = pair<int, int>;
+using pll = pair<ll, ll>;
+
+using vi  = vector<int>;
+using vll = vector<ll>;
+using vpi = vector<pii>;
+using vpl = vector<pll>;
+using mii = map<int, int>;
+using mci = map<char, int>;
+using msi = map<string, int>;
+using si  = set<int>;
+using umii = unordered_map<int, int>;
+using umci = unordered_map<char, int>;
+using umsi = unordered_map<string, int>;
+using usi  = unordered_set<int>;
+using usll = unordered_set<ll>;
+
+
+/* ----------------------------- MACROS ----------------------------- */
+
+#define fastio() ios::sync_with_stdio(false); cin.tie(nullptr)
+
+#define pb push_back
+#define eb emplace_back
+
+#define ff first
+#define ss second
+
+#define all(x)  (x).begin(), (x).end()
+#define rall(x) (x).rbegin(), (x).rend()
+
+#define sz(x) (int)(x).size()
+
+/* ----------------------------- LOOPS ------------------------------ */
+
+#define fr(i,a,b) for(int i = (a); i < (b); i++)
+#define rfr(i,a,b) for(int i = (a); i >= (b); i--)
+
+#define each(x,a) for(auto &x : a)
+
+/* -------------------------- CONSTANTS ----------------------------- */
+
+constexpr int INF = 1e9;
+constexpr ll LINF = 1e18;
+
+constexpr int MOD = 1e9 + 7;
+// constexpr int MOD = 998244353;
+
+/* ---------------------------- DEBUG ------------------------------- */
+
+#ifdef LOCAL
+#define debug(x) cerr << #x << " = " << x << endl
+#else
+#define debug(x)
+#endif
+
+/* ---------------------------- SOLUTION ---------------------------- */
+
+int fib(int n, map<int, ll> &mp){
+    if(n < 2) return n;
+
+    if(mp.find(n) != mp.end()){
+        return mp[n];
+    }else{
+        mp[n] = fib(n-1, mp) + fib(n-2, mp);
+        return mp[n];
+    }
+}
+
+void solve() {
+    ll m, n, a, b, c, f = 1;
+    
+    cin>>n;
+
+    map<int, ll> mp;
+    m = fib(n, mp);
+    
+    cout<<m<<endl;
+}
+
+/* ------------------------------ MAIN ------------------------------ */
+
+int main() {
+    fastio();
+
+    int tc = 1;
+    cin >> tc;
+
+    while (tc--) {
+        solve();
+    }
+
+    return 0;
+}
